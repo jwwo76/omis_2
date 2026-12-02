@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Продажи', 'seller', ~{::main})}">
+<main>
+    <h1>Продажи</h1>
+    <p class="empty" th:if="${sales.isEmpty()}">Оплаченных заказов пока нет.</p>
+    <div class="item-list">
+        <article class="panel list-row" th:each="order : ${sales}">
+            <div>
+                <h2 th:text="${order.offer.model.name}"></h2>
+                <small th:text="|${order.buyer.name} • ${@fmt.units(order.purchasedUnits)} токенов|"></small>
+            </div>
+            <div class="sale-payout">
+                <strong class="price" th:text="${@fmt.price(order.payout.amount)}"></strong>
+                <small th:text="|Выплата: ${order.payout.status.label}|"></small>
+            </div>
+        </article>
+    </div>
+</main>
+</html>

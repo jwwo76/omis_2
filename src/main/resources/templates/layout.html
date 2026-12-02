@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:fragment="frame(title, section, content)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${title} — OMIS|">OMIS</title>
+    <link rel="stylesheet" th:href="@{/css/omis.css}">
+    <script defer th:src="@{/js/omis.js}"></script>
+</head>
+<body>
+<div class="window">
+    <header class="topbar">
+        <a class="brand" th:href="@{/}">OMIS</a>
+        <nav class="navigation" th:if="${section == 'buyer'}" aria-label="Основное меню">
+            <a th:href="@{/catalog}">Каталог</a>
+            <a th:href="@{/orders}">Мои доступы</a>
+            <a th:href="@{/seller}">Для продавца</a>
+        </nav>
+        <nav class="navigation" th:if="${section == 'seller'}" aria-label="Меню продавца">
+            <a th:href="@{/catalog}">Каталог</a>
+            <a th:href="@{/seller}">Мои предложения</a>
+            <a th:href="@{/seller/sales}">Продажи</a>
+        </nav>
+        <nav class="navigation" th:if="${section == 'admin'}" aria-label="Меню администратора">
+            <a th:href="@{/admin}">Предложения</a>
+            <a th:href="@{/admin/cases}">Обращения</a>
+        </nav>
+        <a class="profile-link" th:if="${section != 'guest'}" th:href="@{/profile}">Профиль</a>
+    </header>
+    <main th:replace="${content}"></main>
+</div>
+</body>
+</html>

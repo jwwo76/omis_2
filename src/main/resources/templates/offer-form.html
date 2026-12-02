@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Создание предложения', 'seller', ~{::main})}">
+<main>
+    <h1>Создание предложения</h1>
+    <p th:if="${resources.isEmpty()}">Подключите ресурс, чтобы создать предложение.</p>
+    <a class="button primary" th:if="${resources.isEmpty()}" th:href="@{/seller/resources/new}">Подключить ресурс</a>
+    <form class="panel stack narrow" th:unless="${resources.isEmpty()}" method="post" th:action="@{/seller/offers}">
+        <label>Ресурс
+            <select name="resourceId" required>
+                <option th:each="r : ${resources}" th:value="${r.id}"
+                        th:text="|${r.model.name} • ${@fmt.units(r.availableUnits)} токенов|"></option>
+            </select>
+        </label>
+        <label>Объём пакета, токенов<input type="number" min="1" max="100000000" name="units" required></label>
+        <label>Цена, BYN<input type="number" min="0.01" max="1000000" step="0.01" name="price" required></label>
+        <label>Срок действия, дней<input type="number" min="1" max="365" name="days" required></label>
+        <div class="actions">
+            <button class="button primary">Отправить на проверку</button>
+            <a class="button secondary" th:href="@{/seller}">Отмена</a>
+        </div>
+    </form>
+</main>
+</html>

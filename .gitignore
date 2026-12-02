@@ -1,0 +1,11 @@
+/target/
+/data/
+/.tools/
+/.reference/
+/.idea/
+/.vscode/
+/.env
+/.env.*
+*.iml
+*.docx
+*.log

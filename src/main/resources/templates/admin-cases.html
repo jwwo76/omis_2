@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Обращения', 'admin', ~{::main})}">
+<main>
+    <h1>Обращения</h1>
+    <p class="empty" th:if="${cases.isEmpty()}">Обращений пока нет.</p>
+    <div class="item-list">
+        <article class="panel stack case-card" th:each="c : ${cases}"
+                 th:with="dispute=${@fmt.isDispute(c)}, open=${c.status.name() == 'OPEN'}">
+            <h2 th:text="${c.subject}"></h2>
+            <small th:text="|${c.author.name} • ${c.status.label}|"></small>
+            <small th:if="${c.order != null}" th:text="|Заказ ${c.order.id} • ${c.order.offer.model.name}|"></small>
+            <p class="multiline" th:text="${c.description}"></p>
+            <p class="multiline" th:if="${dispute and !open}" th:text="|Решение: ${c.decision}|"></p>
+            <form class="stack" th:if="${dispute and open}" method="post" th:action="@{/admin/cases/{id}/decision(id=${c.id})}">
+                <label>Решение<textarea name="decision" maxlength="4000" rows="3" required></textarea></label>
+                <button class="button primary">Принять решение</button>
+            </form>
+            <form th:if="${!dispute and open}" method="post" th:action="@{/admin/cases/{id}/review(id=${c.id})}">
+                <button class="button primary">Отметить рассмотренным</button>
+            </form>
+        </article>
+    </div>
+</main>
+</html>

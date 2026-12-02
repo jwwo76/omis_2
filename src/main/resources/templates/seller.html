@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Кабинет продавца', 'seller', ~{::main})}">
+<main class="seller">
+    <h1>Кабинет продавца</h1>
+    <section>
+        <h2>Подключённые ресурсы</h2>
+        <article class="panel tinted resource-row" th:if="${resources.isEmpty()}">
+            <span>Подключённых ресурсов пока нет.</span>
+            <a class="button secondary" th:href="@{/seller/resources/new}">Подключить ресурс</a>
+        </article>
+        <article class="panel tinted resource-row" th:each="resource, item : ${resources}" th:with="m=${resource.model}">
+            <div>
+                <strong th:text="${m.provider.name() == 'TRAINING' ? 'Учебный шлюз ИИ' : 'Тестовый провайдер'}"
+                        th:title="${m.name}"></strong>
+                <small class="resource-status" th:text="|Статус: ${resource.status.label}|"></small>
+                <small class="resource-model" th:if="${resources.size() > 1}" th:text="${m.name}"></small>
+            </div>
+            <a class="button secondary" th:if="${item.first}" th:href="@{/seller/resources/new}">Подключить ресурс</a>
+        </article>
+    </section>
+    <section class="seller-offers">
+        <div class="section-bar">
+            <h2>Мои предложения</h2>
+            <a class="button primary" th:href="@{/seller/offers/new}">Создать предложение</a>
+        </div>
+        <p class="empty" th:if="${offers.isEmpty()}">Предложений пока нет.</p>
+        <article class="panel seller-offer" th:each="offer : ${offers}">
+            <strong th:text="|${offer.model.name} • ${@fmt.units(offer.saleUnits)} токенов • ${@fmt.price(offer.price)}|"></strong>
+            <small th:text="|${offer.status.label}   •   Остаток ресурса: ${@fmt.units(offer.resource.availableUnits)} токенов|"></small>
+            <small class="negative" th:if="${offer.reviewReason}" th:text="${offer.reviewReason}"></small>
+        </article>
+    </section>
+    <p class="seller-note">Покупатель использует доступ через платформу; ключ продавца ему не показывается.</p>
+</main>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Предложение', 'buyer', ~{::main})}">
+<main class="offer-page" th:with="m=${offer.model}">
+    <h1 th:text="|Предложение: ${m.name}|"></h1>
+    <div class="offer-grid">
+        <section class="panel tinted offer-info">
+            <h2 th:text="${m.task}"></h2>
+            <p class="description multiline" th:text="${m.description}"></p>
+            <p class="muted" th:text="|Провайдер: ${m.provider.label}|"></p>
+            <p class="muted" th:text="|Срок действия: ${@fmt.days(offer.durationDays)}|"></p>
+            <p class="muted">Остаток доступен в личном кабинете.</p>
+        </section>
+        <section class="panel offer-parameters">
+            <h2>Параметры доступа</h2>
+            <form method="post" th:action="@{/catalog/{id}/buy(id=${offer.id})}">
+                <label for="package">Объём</label>
+                <select id="package" class="package">
+                    <option th:text="|${@fmt.units(offer.saleUnits)} токенов  v|"></option>
+                </select>
+                <div class="term-label">Срок</div>
+                <strong class="term" th:text="${@fmt.days(offer.durationDays)}"></strong>
+                <strong class="price" th:text="${@fmt.price(offer.price)}"></strong>
+                <button class="button primary wide" type="submit">Купить доступ</button>
+            </form>
+        </section>
+    </div>
+</main>
+</html>

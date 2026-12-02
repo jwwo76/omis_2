@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Рабочее пространство', 'buyer', ~{::main})}">
+<main class="workspace">
+    <h1>Рабочее пространство</h1>
+    <div class="notice error" role="alert" th:if="${error}" th:text="${error}"></div>
+    <div class="notice" role="status" th:if="${notice}" th:text="${notice}"></div>
+    <div class="workspace-grid">
+        <aside class="panel tinted access-panel">
+            <h2>Мой доступ</h2>
+            <strong class="access-model" th:text="${order.offer.model.name}"></strong>
+            <strong class="access-status" th:text="${@fmt.status(order, now)}"></strong>
+            <div class="access-data">
+                <span>Остаток</span>
+                <strong th:text="|${@fmt.units(order.remainingUnits)} / ${@fmt.units(order.purchasedUnits)}|"></strong>
+            </div>
+            <div class="access-data">
+                <span>Истекает</span>
+                <div th:text="${@fmt.expires(order.expiresAt, now)}"></div>
+            </div>
+        </aside>
+        <section class="chat" aria-label="Запросы к модели">
+            <div class="panel chat-history" data-chat tabindex="0" aria-label="История запросов и ответов">
+                <p class="muted" th:if="${history.isEmpty()}">Здесь появятся ответы модели.</p>
+                <th:block th:each="request : ${history}">
+                    <div class="message mine"><span>Вы: </span><span class="multiline" th:text="${request.text}"></span></div>
+                    <div class="message reply"><span>ИИ: </span><span class="multiline" th:text="${request.answer}"></span></div>
+                </th:block>
+            </div>
+            <span class="sr-only" role="status" th:if="${answered}" th:text="|Ответ получен. Остаток ${@fmt.units(answerRemainder)} токенов.|"></span>
+            <form class="chat-compose" method="post" th:if="${access.allowed}" th:action="@{/orders/{id}/requests(id=${order.id})}" data-send>
+                <textarea name="text" rows="1" maxlength="4000" required aria-label="Текст запроса"
+                          placeholder="Введите запрос…" th:text="${draft}"></textarea>
+                <button class="button primary" type="submit">Отправить</button>
+            </form>
+            <div class="closed" th:unless="${access.allowed}">
+                <p th:text="${access.reason}"></p>
+                <a class="button secondary" th:href="@{/catalog}">В каталог</a>
+            </div>
+        </section>
+    </div>
+    <section class="completed" th:if="${complete}">
+        <h2>Доступ завершён</h2>
+        <p th:if="${rating != null}" th:text="|Ваша оценка — ${rating.score} из 5.|"></p>
+        <form class="inline-form" th:if="${rating == null}" method="post" th:action="@{/orders/{id}/rating(id=${order.id})}">
+            <label for="score">Ваша оценка</label>
+            <select id="score" name="score" required>
+                <option value="">Выберите балл</option>
+                <option th:each="n : ${#numbers.sequence(1, 5)}" th:value="${n}" th:text="${n}"></option>
+            </select>
+            <button class="button primary">Оценить покупку</button>
+        </form>
+        <details>
+            <summary>Открыть спор</summary>
+            <form class="stack" method="post" th:action="@{/orders/{id}/dispute(id=${order.id})}">
+                <label>Причина спора<textarea name="reason" maxlength="4000" rows="3" required></textarea></label>
+                <button class="button primary">Открыть спор</button>
+            </form>
+        </details>
+        <a th:href="@{/support}">Мои обращения и споры</a>
+    </section>
+</main>
+</html>

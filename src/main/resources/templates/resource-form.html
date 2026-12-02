@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Подключение ресурса', 'seller', ~{::main})}">
+<main>
+    <h1>Подключение ресурса</h1>
+    <form class="panel stack narrow" method="post" th:action="@{/seller/resources}">
+        <label>Модель и провайдер
+            <select name="modelId" required>
+                <option th:each="m : ${models}" th:value="${m.id}" th:text="|${m.name} • ${m.provider.label}|"></option>
+            </select>
+        </label>
+        <label>Доступный объём, токенов<input type="number" min="1" max="100000000" name="units" required></label>
+        <label class="check"><input type="checkbox" name="allowed" value="true">Условия ресурса разрешают доступ третьим лицам</label>
+        <div class="actions">
+            <button class="button primary">Подключить ресурс</button>
+            <a class="button secondary" th:href="@{/seller}">Отмена</a>
+        </div>
+    </form>
+</main>
+</html>

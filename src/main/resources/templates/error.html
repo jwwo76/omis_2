@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Ошибка', 'guest', ~{::main})}">
+<main>
+    <h1>Ошибка</h1>
+    <p class="notice error" role="alert" th:text="${reason ?: (status == 403 ? 'У вас нет доступа к этому действию.' : (status == 404 ? 'Страница не найдена.' : 'Запрос не удалось выполнить.'))}"></p>
+    <a class="button secondary" th:href="@{/}">На главную</a>
+</main>
+</html>

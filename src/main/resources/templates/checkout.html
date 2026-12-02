@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Подтверждение покупки', 'buyer', ~{::main})}">
+<main>
+    <h1>Подтверждение покупки</h1>
+    <div class="notice error" role="alert" th:if="${error}" th:text="${error}"></div>
+    <section class="panel tinted stack" th:with="offer=${order.offer}">
+        <h2 th:text="${offer.model.name}"></h2>
+        <p th:text="|${@fmt.units(order.purchasedUnits)} токенов • ${@fmt.days(offer.durationDays)}|"></p>
+        <strong class="price" th:text="${@fmt.price(order.payment.amount)}"></strong>
+        <p class="muted">Объём зарезервирован на 15 минут. Платёж учебный.</p>
+        <div class="actions">
+            <form method="post" th:action="@{/orders/{id}/pay(id=${order.id})}">
+                <button class="button primary" name="success" value="true">Оплатить заказ</button>
+                <button class="button secondary" name="success" value="false">Проверить отказ оплаты</button>
+            </form>
+            <form method="post" th:action="@{/orders/{id}/cancel(id=${order.id})}">
+                <button class="button secondary">Отменить покупку</button>
+            </form>
+        </div>
+    </section>
+</main>
+</html>

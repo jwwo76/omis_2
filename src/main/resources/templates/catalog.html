@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Каталог предложений', 'buyer', ~{::main})}">
+<main class="catalog">
+    <h1>Каталог предложений</h1>
+    <form method="get" th:action="@{/catalog}" data-filter-form aria-label="Поиск и фильтры">
+        <input type="search" class="catalog-search" name="q" maxlength="160" th:value="${q}"
+               aria-label="Поиск по модели, задаче или провайдеру" placeholder="Поиск: модель, задача или провайдер">
+        <div class="filters">
+            <span>Фильтры:</span>
+            <select name="modelId" class="filter-model" aria-label="Модель">
+                <option value="">[Модель v]</option>
+                <option th:each="m : ${models}" th:value="${m.id}" th:text="${m.name}" th:selected="${m.id == modelId}"></option>
+            </select>
+            <select name="maxPrice" class="filter-price" aria-label="Максимальная цена">
+                <option value="">[Цена v]</option>
+                <option th:each="n : ${({10, 15, 16, 18, 20, 25, 50, 100, 500, 1000})}" th:value="${n}" th:selected="${n == maxPrice}"
+                        th:text="|до ${n} BYN|"></option>
+            </select>
+            <select name="minUnits" class="filter-units" aria-label="Минимальный объём">
+                <option value="">[Объём v]</option>
+                <option th:each="n : ${({1000, 5000, 8000, 10000, 12000, 20000, 50000, 100000})}" th:value="${n}"
+                        th:selected="${n == minUnits}" th:text="|от ${@fmt.units(n)}|"></option>
+            </select>
+            <select name="minDays" class="filter-days" aria-label="Минимальный срок">
+                <option value="">[Срок v]</option>
+                <option th:each="n : ${({7, 14, 30, 60, 90, 180, 365})}" th:value="${n}"
+                        th:selected="${n == minDays}" th:text="|от ${@fmt.days(n)}|"></option>
+            </select>
+            <button type="submit" class="sr-only reveal-focus">Применить</button>
+            <a th:if="${!q.isEmpty() or modelId != null or maxPrice != null or minUnits != null or minDays != null}"
+               th:href="@{/catalog}">Сбросить</a>
+        </div>
+    </form>
+    <div class="offer-list">
+        <article class="offer-row" th:each="offer : ${offers}" th:with="m=${offer.model}">
+            <h2 th:text="${m.name}"></h2>
+            <div class="row-description">
+                <div th:text="|${m.task} • ${m.provider.label}|"></div>
+                <small th:text="|${@fmt.units(offer.saleUnits)} токенов • ${@fmt.days(offer.durationDays)} • ${@fmt.price(offer.price)}|"></small>
+            </div>
+            <a class="button secondary" th:href="@{/catalog/{id}(id=${offer.id})}" th:aria-label="|Подробнее о ${m.name}|">Подробнее</a>
+        </article>
+    </div>
+    <p class="empty" th:if="${offers.isEmpty()}">Предложения не найдены.</p>
+</main>
+</html>

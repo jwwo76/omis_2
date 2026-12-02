@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Проверка предложений', 'admin', ~{::main})}">
+<main>
+    <h1>Проверка предложений</h1>
+    <div class="notice error" role="alert" th:if="${error}" th:text="${error}"></div>
+    <div class="notice" role="status" th:if="${notice}" th:text="${notice}"></div>
+    <p class="empty" th:if="${offers.isEmpty()}">Нет предложений на проверке.</p>
+    <div class="item-list">
+        <article class="panel list-row" th:each="offer : ${offers}" th:with="r=${offer.resource}">
+            <div>
+                <h2 th:text="${offer.model.name}"></h2>
+                <small th:text="|${r.owner.name} • ${@fmt.units(offer.saleUnits)} токенов • ${@fmt.price(offer.price)}|"></small>
+                <small th:text="|Ресурс ${r.status.label}|"></small>
+            </div>
+            <form method="post" th:action="@{/admin/offers/{id}/review(id=${offer.id})}">
+                <button class="button primary">Проверить предложение</button>
+            </form>
+        </article>
+    </div>
+</main>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Профиль', (${admin} ? 'admin' : 'buyer'), ~{::main})}">
+<main>
+    <h1>Профиль</h1>
+    <div class="notice" role="status" th:if="${notice}" th:text="${notice}"></div>
+    <section class="panel tinted stack">
+        <h2 th:text="${account.name}"></h2>
+        <p th:text="${account.email}"></p>
+        <small th:text="${account.role.label}"></small>
+    </section>
+    <form class="panel stack section-gap" method="post" th:action="@{/profile/preferences}" th:unless="${admin}">
+        <h2>Настройки каталога</h2>
+        <label class="check">
+            <input type="checkbox" name="personalized" value="true" th:checked="${account.personalized}">
+            Подбирать предложения по истории покупок
+        </label>
+        <p class="muted">Учитываются модель, средняя цена и объём оплаченных покупок.</p>
+        <button class="button primary">Сохранить</button>
+    </form>
+    <div class="actions section-gap">
+        <a class="button secondary" th:unless="${admin}" th:href="@{/support}">Обращения</a>
+        <form method="post" th:action="@{/logout}"><button class="button secondary">Выйти</button></form>
+    </div>
+</main>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: frame('Мои доступы', 'buyer', ~{::main})}">
+<main>
+    <h1>Мои доступы</h1>
+    <p class="empty" th:if="${orders.isEmpty()}">У вас пока нет заказов.</p>
+    <div class="item-list">
+        <article class="panel list-row" th:each="order : ${orders}">
+            <div>
+                <h2 th:text="${order.offer.model.name}"></h2>
+                <small th:text="|${@fmt.status(order, now)} • ${@fmt.units(order.remainingUnits)} / ${@fmt.units(order.purchasedUnits)} токенов|"></small>
+            </div>
+            <a class="button secondary" th:href="@{/orders/{id}(id=${order.id})}">Открыть доступ</a>
+        </article>
+    </div>
+    <a class="top-link" th:href="@{/catalog}">Открыть каталог</a>
+</main>
+</html>
